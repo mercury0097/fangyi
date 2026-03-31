@@ -1,0 +1,47 @@
+{
+  "name": "pcb",
+  "version": "1.0.0",
+  "description": "Preserve-format DOCX translator (Chinese -> English)",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "start:desktop": "electron .",
+    "test": "node --test",
+    "build:desktop": "electron-builder"
+  },
+  "keywords": [
+    "electron",
+    "docx",
+    "translator"
+  ],
+  "author": "",
+  "license": "ISC",
+  "build": {
+    "appId": "com.pcb.docx-translator",
+    "productName": "Docx Preserve Translator",
+    "mac": {
+      "identity": null,
+      "target": [
+        "dir",
+        "zip"
+      ]
+    },
+    "files": [
+      "src/**/*",
+      "node_modules/**/*",
+      "package.json"
+    ]
+  },
+  "devDependencies": {
+    "electron": "^41.0.1",
+    "electron-builder": "^26.8.1"
+  },
+  "dependencies": {
+    "adm-zip": "^0.5.16",
+    "dotenv": "^17.3.1",
+    "express": "^5.1.0",
+    "fast-xml-parser": "^5.5.4",
+    "multer": "^2.0.2"
+  }
+}

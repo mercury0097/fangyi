@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Chenyang Ma - Resume</title>
+  <style>
+    body {
+      font-family: "Times New Roman", serif;
+      margin: 36px 44px;
+      color: #111;
+      line-height: 1.35;
+      font-size: 11pt;
+    }
+    h1 {
+      font-size: 20pt;
+      margin: 0 0 6px 0;
+      letter-spacing: 0.5px;
+    }
+    .contact {
+      font-size: 10.5pt;
+      margin-bottom: 14px;
+    }
+    h2 {
+      font-size: 12.5pt;
+      margin: 14px 0 6px 0;
+      border-bottom: 1px solid #333;
+      padding-bottom: 2px;
+      text-transform: uppercase;
+    }
+    .entry {
+      margin-bottom: 8px;
+    }
+    .row {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .row td {
+      padding: 0;
+      vertical-align: top;
+    }
+    .left {
+      font-weight: bold;
+    }
+    .right {
+      text-align: right;
+      white-space: nowrap;
+    }
+    .sub {
+      font-style: italic;
+      margin-bottom: 2px;
+    }
+    ul {
+      margin: 4px 0 8px 18px;
+      padding: 0;
+    }
+    li {
+      margin-bottom: 3px;
+    }
+    .skills, .awards {
+      margin: 4px 0 0 0;
+    }
+    .label {
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>Chenyang Ma</h1>
+  <div class="contact">
+    Phone: 13887566988 | Email: 2871411184@qq.com
+  </div>
+
+  <h2>Education</h2>
+  <div class="entry">
+    <table class="row">
+      <tr>
+        <td class="left">Southwest Minzu University</td>
+        <td class="right">Sep 2022 - Jun 2026</td>
+      </tr>
+    </table>
+    <div class="sub">B.Eng. in Automation, Honors Engineer Program</div>
+    <ul>
+      <li>GPA: 3.508/4.0, ranked 11/118 in major.</li>
+      <li>Recipient of university second- and third-class scholarships; recognized as an Outstanding Student (top 10%).</li>
+      <li>Published one EI-indexed conference paper; CET-6.</li>
+      <li>Relevant coursework: Analog Electronics, Digital Electronics, Microcontroller Principles and Interface Technology, Microcomputer Principles, Power Electronics, Sensors and Detection Technology.</li>
+    </ul>
+  </div>
+
+  <h2>Internship Experience</h2>
+  <div class="entry">
+    <table class="row">
+      <tr>
+        <td class="left">Intern, HIT Research Institute Chengdu</td>
+        <td class="right">Sep 2025 - Present</td>
+      </tr>
+    </table>
+    <ul>
+      <li>Participated in hardware platform development for an AI desktop chatbot and refined the main control board solution covering ESP32-S3 core control, power management, audio I/O, display interfaces, and actuator drivers.</li>
+      <li>Completed schematic organization and PCB layout, optimizing component placement, connector locations, routing density, and power loops based on mechanical constraints to improve manufacturability and assembly feasibility.</li>
+      <li>Improved partitioning and anti-interference performance for microphone, amplifier, and servo drive modules by adjusting ground return paths, decoupling placement, and interface connections to reduce noise and enhance power stability.</li>
+      <li>Supported first-board soldering, bring-up testing, and failure analysis, and worked with firmware engineers to debug UART communication, display driving, voice links, and motion-control functions.</li>
+      <li>Helped deliver BOM, Gerber files, assembly documents, and debug records, forming a complete board-level development workflow.</li>
+    </ul>
+  </div>
+
+  <div class="entry">
+    <table class="row">
+      <tr>
+        <td class="left">Intern, HuaQingYuanJian</td>
+        <td class="right">Jun 2025 - Jul 2025</td>
+      </tr>
+    </table>
+    <ul>
+      <li>Participated in hardware debugging for an STM32-based control board, verifying motor drives, power modules, serial interfaces, and sensor peripheral connections.</li>
+      <li>Assisted in analyzing abnormal behavior during power-up, drive switching, and signal acquisition by measuring voltage, current, and key node waveforms to locate root causes.</li>
+      <li>Supported prototype soldering, wiring harness connection, interface continuity checks, and whole-system joint debugging, with structured test recordkeeping.</li>
+    </ul>
+  </div>
+
+  <h2>Project Experience</h2>
+  <div class="entry">
+    <table class="row">
+      <tr>
+        <td class="left">Multi-Board Hardware System for a Compact Robot Dog</td>
+        <td class="right">2025</td>
+      </tr>
+    </table>
+    <div><span class="label">Tech stack:</span> ESP32, 4-layer PCB, multi-board interconnect design, servo drive, power management, audio circuits</div>
+    <ul>
+      <li>Defined the overall hardware architecture and partitioned functionality across the main control board, servo driver board, and audio board.</li>
+      <li>Designed the ESP32-based schematic and 4-layer PCB, including inter-board connectivity, power distribution, connector placement, and layout optimization for key modules.</li>
+      <li>Completed hardware development and integration validation for all three core boards, improving power stability and coordination between subsystems.</li>
+    </ul>
+  </div>
+
+  <div class="entry">
+    <table class="row">
+      <tr>
+        <td class="left">Intelligent AI Desktop Chatbot</td>
+        <td class="right">2025</td>
+      </tr>
+    </table>
+    <div><span class="label">Tech stack:</span> FreeRTOS, audio circuits, display interfaces, motor drives, schematic design, PCB layout</div>
+    <ul>
+      <li>Designed the robot main control board, covering the main controller, power, audio input/output, display interfaces, and actuator driver modules.</li>
+      <li>Optimized layout and routing to address audio noise, power ripple, and actuator interference, and carried out board-level debugging after fabrication.</li>
+      <li>Delivered the full development cycle from schematic and PCB design to first-board bring-up; the first-generation product has already received orders.</li>
+    </ul>
+  </div>
+
+  <div class="entry">
+    <table class="row">
+      <tr>
+        <td class="left">Three-DOF Stepper Motor Logic Circuit Controller</td>
+        <td class="right">2024</td>
+      </tr>
+    </table>
+    <div><span class="label">Tech stack:</span> STM32, L298N driver, optocoupler plus RC noise suppression, Keil, schematic design, PCB design</div>
+    <ul>
+      <li>Led the hardware architecture design of the controller, including the MCU minimum system, motor drive, power input, isolation and protection, and control interface circuits.</li>
+      <li>Completed schematic capture and PCB layout with power/signal partitioning, drive loop routing, and EMI optimization based on motor-driver characteristics.</li>
+      <li>Participated in prototype soldering, power-on testing, and multi-axis joint debugging; achieved stable multi-axis drive with step error controlled within plus/minus 5% and command latency below 50 ms.</li>
+    </ul>
+  </div>
+
+  <h2>Awards</h2>
+  <div class="awards">
+    First Prize, University Student Robotics Algorithm Competition (2025)<br>
+    Provincial Second Prize, Computer Design Competition<br>
+    Honorable Mention, National University Algorithm Challenge
+  </div>
+
+  <h2>Skills</h2>
+  <div class="skills">
+    <span class="label">EDA & PCB:</span> JLCEDA, Altium Designer; schematic capture and PCB design for 1- to 6-layer boards.<br>
+    <span class="label">Embedded Hardware:</span> STM32, ESP32, power circuits, driver circuits, interface circuits, board-level debugging.<br>
+    <span class="label">Interfaces:</span> UART, I2C, SPI, PWM.<br>
+    <span class="label">Tools:</span> Multimeter, oscilloscope, logic analyzer, Keil, ESP-IDF, FreeRTOS, Git, C.
+  </div>
+</body>
+</html>

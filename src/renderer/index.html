@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DOCX 简历翻译工具</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="appShell">
+    <aside class="sidebar">
+      <section class="sidebarPanel brandPanel">
+        <div class="brandMark">P</div>
+        <div class="brandCopy">
+          <span class="panelEyebrow">Preserve</span>
+          <h2>DOCX 翻译工作台</h2>
+          <p>在浏览器中上传 DOCX 简历，翻译为简洁专业的英文，同时尽量保持原始版式、图片和排版结构不变。</p>
+        </div>
+        <span id="statusBadge" class="statusBadge" data-tone="idle">空闲</span>
+      </section>
+
+      <section class="sidebarPanel documentPanel">
+        <span class="panelEyebrow">当前文件</span>
+        <div class="documentName" data-bind="file-name">尚未载入文档</div>
+        <div id="filePath" class="documentPath">先选择一个 DOCX 文件。</div>
+      </section>
+
+      <section class="sidebarPanel flowPanel">
+        <span class="panelEyebrow">流程</span>
+        <ol class="flowList">
+          <li>
+            <span class="flowIndex">1</span>
+            <span>选择源简历 DOCX 文件。</span>
+          </li>
+          <li>
+            <span class="flowIndex isActive">2</span>
+            <span>开始翻译并查看进度。</span>
+          </li>
+          <li>
+            <span class="flowIndex">3</span>
+            <span>修改英文内容、预览后导出。</span>
+          </li>
+        </ol>
+      </section>
+
+      <section class="sidebarPanel infoPanel">
+        <div class="infoRow">
+          <span>分段数</span>
+          <strong data-bind="segment-count">0</strong>
+        </div>
+        <div class="infoRow">
+          <span>模型</span>
+          <strong data-bind="model-name">qwen-plus</strong>
+        </div>
+        <div class="infoRow">
+          <span>可编辑行</span>
+          <strong data-bind="translated-count">0 行</strong>
+        </div>
+      </section>
+    </aside>
+
+    <section class="workspace">
+      <header class="heroBar">
+        <div class="heroCopy">
+          <span class="panelEyebrow">简历工作台</span>
+          <h1>边翻译边校对，尽量不破坏原始页面。</h1>
+          <p>这是一个面向浏览器的精简工作区，核心目标是保留 Word 版式，同时支持逐段编辑英文内容。</p>
+        </div>
+
+        <section class="controlDeck" aria-label="主要操作">
+          <input id="fileInput" type="file" accept=".docx" hidden />
+          <div class="controlsRow">
+            <button id="pickFileBtn">选择 .docx</button>
+            <button id="translateBtn" disabled>开始翻译</button>
+          </div>
+          <div class="controlsRow">
+            <button id="previewBtn" disabled>预览简历</button>
+            <button id="exportBtn" disabled>导出文件</button>
+          </div>
+          <div class="sessionStatus">
+            <span class="sessionLabel">当前状态</span>
+            <span id="statusText" data-bind="status-text">就绪</span>
+          </div>
+        </section>
+      </header>
+
+      <section class="statsStrip">
+        <article class="metricCard">
+          <span class="metricLabel">文件</span>
+          <strong class="metricValue" data-bind="file-name">尚未载入文档</strong>
+          <p>导出时只会把翻译后的文本写回原始 DOCX 包中的对应文字节点。</p>
+        </article>
+        <article class="metricCard">
+          <span class="metricLabel">分段</span>
+          <strong id="segmentCount" class="metricValue" data-bind="segment-count">0</strong>
+          <p>编辑区按行展示，便于你在最终导出前逐段检查每一处翻译。</p>
+        </article>
+        <article class="metricCard">
+          <span class="metricLabel">模型</span>
+          <strong id="modelName" class="metricValue" data-bind="model-name">qwen-plus</strong>
+          <p>低温度提示词让简历语气更稳定，输出更偏简洁、职业化表达。</p>
+        </article>
+      </section>
+
+      <section class="studioGrid">
+        <section class="editorPanel">
+          <div class="panelHeader">
+            <div>
+              <span class="panelEyebrow">分段编辑器</span>
+              <h2>可编辑翻译表格</h2>
+            </div>
+            <p class="panelHint">导出前建议逐行检查。</p>
+          </div>
+
+          <div id="emptyState" class="emptyState">
+            <div class="emptyStateCard">
+              <span class="panelEyebrow">等待中</span>
+              <h3 id="emptyStateTitle">先选择一个 DOCX 文件</h3>
+              <p id="emptyStateBody">在文件载入前，编辑区保持为空。翻译完成后，每个分段都会出现在这里供你手动润色。</p>
+            </div>
+          </div>
+
+          <div class="tableWrap">
+            <table>
+              <thead>
+                <tr>
+                  <th class="indexCol">#</th>
+                  <th>原文（中文）</th>
+                  <th>译文（英文，可编辑）</th>
+                </tr>
+              </thead>
+              <tbody id="segmentBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <aside class="sideRail">
+          <article class="railCard previewRailCard">
+            <span class="panelEyebrow">实时预览</span>
+            <h3>真实导出预览</h3>
+            <div class="paperMock" aria-hidden="true">
+              <div class="paperRule"></div>
+              <div class="paperLine paperLineTitle"></div>
+              <div class="paperLine"></div>
+              <div class="paperLine"></div>
+              <div class="paperLine"></div>
+              <div class="paperLine short"></div>
+              <div class="paperFooter"></div>
+            </div>
+            <p>服务端会优先把临时 DOCX 渲染成真实页面图片；如果部署环境缺少渲染依赖，会降级到当前的模拟预览。</p>
+          </article>
+
+          <article class="railCard outputRailCard">
+            <span class="panelEyebrow">导出结果</span>
+            <h3>保留版式的 DOCX 导出</h3>
+            <p>最终文件会尽量保留原始页面结构、图片和样式。先修改英文内容，再执行导出。</p>
+            <div class="railMeta">
+              <div>
+                <span>模型</span>
+                <strong data-bind="model-name">qwen-plus</strong>
+              </div>
+              <div>
+                <span>已就绪</span>
+                <strong data-bind="translated-count">0 行</strong>
+              </div>
+            </div>
+          </article>
+        </aside>
+      </section>
+    </section>
+  </main>
+
+  <div id="progressOverlay" class="progressOverlay hidden" aria-hidden="true">
+    <div class="progressCard">
+      <div class="atomScene">
+        <div class="atomGlow atomGlowA"></div>
+        <div class="atomGlow atomGlowB"></div>
+        <div class="atomLoader3d" aria-hidden="true">
+          <svg class="atomDefs" width="0" height="0" aria-hidden="true" focusable="false">
+            <defs>
+              <filter id="roughOrbit">
+                <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="7" result="noise"></feTurbulence>
+                <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.4" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+              </filter>
+            </defs>
+          </svg>
+          <div class="atomDust atomDustA"></div>
+          <div class="atomDust atomDustB"></div>
+          <div class="atomDust atomDustC"></div>
+          <div class="atomCoreHalo"></div>
+          <div class="atomCoreRing"></div>
+          <div class="atomCoreDot"></div>
+          <div class="atomOrbit3d atomOrbit3dA">
+            <svg class="atomOrbitSketch" viewBox="0 0 140 140" aria-hidden="true">
+              <ellipse class="atomOrbitLine atomOrbitLineMain" cx="70" cy="70" rx="56" ry="23"></ellipse>
+              <ellipse class="atomOrbitLine atomOrbitLineGhost" cx="70" cy="70" rx="54" ry="24" transform="rotate(4 70 70)"></ellipse>
+            </svg>
+            <span class="atomElectron atomElectronA"></span>
+          </div>
+          <div class="atomOrbit3d atomOrbit3dB">
+            <svg class="atomOrbitSketch" viewBox="0 0 140 140" aria-hidden="true">
+              <ellipse class="atomOrbitLine atomOrbitLineMain" cx="70" cy="70" rx="56" ry="23"></ellipse>
+              <ellipse class="atomOrbitLine atomOrbitLineGhost" cx="70" cy="70" rx="54" ry="24" transform="rotate(-5 70 70)"></ellipse>
+            </svg>
+            <span class="atomElectron atomElectronB"></span>
+          </div>
+          <div class="atomOrbit3d atomOrbit3dC">
+            <svg class="atomOrbitSketch" viewBox="0 0 140 140" aria-hidden="true">
+              <ellipse class="atomOrbitLine atomOrbitLineMain" cx="70" cy="70" rx="56" ry="23"></ellipse>
+              <ellipse class="atomOrbitLine atomOrbitLineGhost" cx="70" cy="70" rx="54" ry="24" transform="rotate(6 70 70)"></ellipse>
+            </svg>
+            <span class="atomElectron atomElectronC"></span>
+          </div>
+        </div>
+      </div>
+      <div class="progressTitle">正在翻译简历</div>
+      <div id="progressSubtitle" class="progressSubtitle">正在准备翻译...</div>
+      <div class="progressSummary">
+        <span class="progressSummaryLabel">进度</span>
+        <span id="progressPercent" class="progressPercent">0%</span>
+      </div>
+      <div id="progressTrack" class="progressTrack">
+        <div id="progressBar" class="progressBar"></div>
+      </div>
+      <div id="progressMeta" class="progressMeta">0 / 0 段</div>
+      <div id="progressEta" class="progressEta">正在估算剩余时间...</div>
+      <button id="cancelTranslateBtn" class="secondaryButton">取消</button>
+    </div>
+  </div>
+
+  <div id="previewOverlay" class="previewOverlay hidden" aria-hidden="true">
+    <div class="previewCard">
+      <div class="previewHeader">
+        <div>
+          <div class="previewEyebrow">完整简历预览</div>
+          <div class="previewTitle">英文简历草稿</div>
+        </div>
+        <button id="closePreviewBtn" class="secondaryButton">关闭</button>
+      </div>
+      <div id="previewContent" class="previewContent">
+        <div class="previewToolbar">
+          <div id="previewStatus" class="previewStatus">点击“预览简历”后生成真实导出预览。</div>
+          <button id="refreshPreviewBtn" class="secondaryButton">刷新预览</button>
+        </div>
+        <div id="previewPages" class="previewPages"></div>
+        <div id="previewMeasure" class="previewMeasure" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
